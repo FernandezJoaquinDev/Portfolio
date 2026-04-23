@@ -6,6 +6,7 @@ const projects = [
     image:
       "https://res.cloudinary.com/dfk6x5ght/image/upload/v1776740081/los_gatos_cocineros_home_ebq1k0.png",
     link: "https://losgatoscocineros.netlify.app/",
+    repo: "https://github.com/FernandezJoaquinDev/LosGatosCocineros",
   },
   {
     name: "De la Motosierra a los Datos",
@@ -14,6 +15,7 @@ const projects = [
     image:
       "https://res.cloudinary.com/dfk6x5ght/image/upload/v1776956528/PrincipalDesregulaciones_ilqesz.png",
     link: "https://impactosdesregularizacion.fopea.org/",
+    // repo: "https://github.com/FernandezJoaquinDev/impacto_desregulatorio_react_FOPEA",
   },
   {
     name: "Loury Grabados Artesanales",
@@ -22,6 +24,7 @@ const projects = [
     image:
       "https://res.cloudinary.com/dfk6x5ght/image/upload/v1776957034/principalLoury_vpsr7n.png",
     link: "https://lourygrabado.netlify.app/",
+    repo: "https://github.com/FernandezJoaquinDev/LouryGrabados",
   },
 ];
 
@@ -36,21 +39,37 @@ const Projects = () => {
             <img
               src={project.image}
               alt={project.name}
-              className="w-full h-40 object-cover"
+              className="w-full h-40 object-cover 
+               transition-transform duration-300 
+               hover:scale-110"
             />
 
             <div className="p-4">
               <h3 className="font-bold mb-2">{project.name}</h3>
+
               <p className="text-sm text-gray-300 mb-3">
                 {project.description}
               </p>
 
-              <a
-                href={project.link}
-                className="text-accent md:hover:text-blue-400"
-              >
-                Ver proyecto →
-              </a>
+              <div className="flex gap-4 md:ms-3">
+                <a
+                  href={project.link}
+                  target="_blank"
+                  className="text-blue-400 hover:underline cursor-pointer"
+                >
+                  Ver Web
+                </a>
+
+                {project.repo && (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    className="text-gray-400 hover:text-white cursor-pointer hover:underline"
+                  >
+                    Ver Código
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         ))}
