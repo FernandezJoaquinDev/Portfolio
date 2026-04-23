@@ -36,13 +36,15 @@ const Projects = () => {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project, index) => (
           <div className="border-2 border-blue-500 rounded-lg overflow-hidden ">
-            <img
-              src={project.image}
-              alt={project.name}
-              className="w-full h-40 object-cover 
+            <a href={project.link} target="_blank">
+              <img
+                src={project.image}
+                alt={project.name}
+                className="w-full h-40 object-cover 
                transition-transform duration-300 
                hover:scale-110"
-            />
+              />
+            </a>
 
             <div className="p-4">
               <h3 className="font-bold mb-2">{project.name}</h3>
