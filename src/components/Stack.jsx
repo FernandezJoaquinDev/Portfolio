@@ -2,6 +2,7 @@ import { FaReact, FaNodeJs, FaBootstrap } from "react-icons/fa";
 import { DiMongodb } from "react-icons/di";
 import { IoLogoJavascript } from "react-icons/io5";
 import { RiTailwindCssFill } from "react-icons/ri";
+import FadeIn from "./FadeIn";
 
 const techs = [
   { tec: "React", logo: <FaReact /> },
@@ -17,15 +18,20 @@ const Stack = () => {
     <section className="px-4 py-10 border-2 border-blue-500 rounded">
       <h2 className="text-xl font-semibold mb-6 text-center">Tecnologías</h2>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 ">
         {techs.map((tech, index) => (
-          <div
-            key={index}
-            className="border-2 border-blue-500 p-4 text-center rounded-lg flex items-center justify-center gap-2 md:hover:bg-blue-600 md:hover:border-white"
-          >
-            <span className="text-3xl">{tech.logo}</span>
-            <span>{tech.tec}</span>
-          </div>
+          <FadeIn key={index} delay={index * 0.1}>
+            <div
+              className="p-4 text-center rounded-lg flex items-center justify-center gap-2 
+  shadow-2xl transition-all duration-300 
+  hover:-translate-y-1 hover:shadow-blue-500/20 hover:shadow-lg"
+            >
+              <span className="text-4xl transition-colors duration-300 hover:text-blue-400">
+                {tech.logo}
+              </span>
+              <span>{tech.tec}</span>
+            </div>
+          </FadeIn>
         ))}
       </div>
     </section>
